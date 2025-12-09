@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import ButtonsExample from "./components/ButtonsExample";
+import { Routes, Route, BrowserRouter } from "react-router-dom";
+import { Button } from "react-bootstrap";
+import NavBarExample from "./components/NavBarExample";
+
+import Inicio from "./pages/Inicio";
+import CrearPedido from "./pages/CrearPedido";
+import VerPedidos from "./pages/VerPedidos";
+import { PedidosContext, PedidosProvider } from "./context/PedidosContext";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <PedidosProvider>
+        <div>
+          <NavBarExample />
+          <div style={{ marginTop: "80px" }}>
+            <Routes>
+              <Route path="/" element={<Inicio />} />
+              <Route path="/crear" element={<CrearPedido />} />
+              <Route path="/ver" element={<VerPedidos />} />
+            </Routes>
+          </div>
+        </div>
+      </PedidosProvider>
+    </BrowserRouter>
   );
 }
 
